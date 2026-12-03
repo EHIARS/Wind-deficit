@@ -1,0 +1,3 @@
+{
+  "install": "python3 -m pip install --no-input pandas numpy PyYAML openmeteo-requests requests-cache retry-requests matplotlib scipy pytest && if [ -f requirements.txt ]; then python3 -m pip install --no-input -r requirements.txt; fi"
+}
