@@ -1,0 +1,11 @@
+# Data fetching (API/fetch.py)
+openmeteo-requests
+requests-cache
+retry-requests
+PyYAML
+
+# Data processing, interpolation, numerical integration, and plotting
+numpy
+pandas
+scipy
+matplotlib
