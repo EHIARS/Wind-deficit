@@ -78,3 +78,10 @@ python API/prerpocessing.py
 ## 3. `validate.py`
 
 Helper module used by `fetch.py` (and runnable standalone via `python API/validate.py [version]`) to check `data.yml` and verify that fetched datasets have matching columns, evenly spaced timestamps, and plausible non-negative wind speeds.
+
+---
+
+## 4. `deficit.py` and `plot_deficit.py`
+
+- `deficit.py` builds `v(t)` (m/s, t in hours since the first timestamp) from `select_wind_data("1h")`, splits it at exact crossings with the threshold `b` (and turbine break speeds), and integrates in closed form: Model 1 `D(b) = ∫ max(b - v, 0) dt` (m/s·h, `wind_speed_10m`) and Model 2 `D_P(b) = ∫ max(P(b) - P(v), 0) dt` (kWh, `wind_speed_80m`). Window is `[0, 719] h` (720 hourly samples). Outputs to `processed data/`: `model1_speed_deficit_summary_10m.csv`, `model2_power_deficit_summary_{80m,10m}.csv`, `threshold_sweep_curves.csv`.
+- `plot_deficit.py` writes `plot/01..05_*.png` (directory set by `plot_dir` in `data.yml`).
